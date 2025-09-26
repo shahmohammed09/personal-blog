@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - MyBlog: A Creative Journey</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext x='0' y='14'%3E📧%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* Google Fonts Import - Playfair Display for headings, Inter for body text */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+    /* --- CSS Variables (Design Tokens) --- */
+    :root {
+      /* Colors */
+      --primary: #FFB6C1; /* Soft Pink - Used for accents, links, titles */
+      --secondary: #C9F1FF; /* Light Sky Blue - Used for section backgrounds, highlights */
+      --accent: #BEE7C5; /* Gentle Mint Green - Used for buttons, interactive elements */
+      --bg-light: #FFF7E8; /* Off-White/Cream - Main background color */
+      --bg-card: #FFFFFF; /* Pure White - Card backgrounds */
+      --text-dark: #2D2D2D; /* Dark Grey - Main body text */
+      --text-light: #555555; /* Medium Grey - Secondary text, form labels */
+      --border-light: #EEEEEE; /* Light Grey - Borders, separators */
+      --border-focus: #FFD8BF; /* Lighter peach for input focus */
+      --error-color: #EF5350; /* Red for errors */
+      --success-color: #66BB6A; /* Green for success */
+      
+      /* Shadows */
+      --shadow-subtle: rgba(0, 0, 0, 0.05); /* Soft shadow for depth */
+      --shadow-elevated: rgba(0, 0, 0, 0.12); /* Stronger shadow for hover */
+      
+      /* Typography */
+      --font-display: 'Playfair Display', serif; /* For main headings */
+      --font-body: 'Inter', sans-serif; /* For body text and general UI */
+      
+      /* Spacing */
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 2rem;
+      --spacing-lg: 3rem; 
+      --spacing-xl: 6rem;
+
+      /* Border Radii */
+      --border-radius-sm: 8px;
+      --border-radius-md: 15px;
+      --border-radius-lg: 30px;
+
+      /* Transitions */
+      --transition-fast: 0.2s ease-out;
+      --transition-normal: 0.3s ease-in-out;
+      --transition-slow: 0.5s ease;
+    }
+
+    /* --- Base & Reset Styles --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+      min-height: 100vh; /* Ensure body takes full viewport height */
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    a:hover, a:focus {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      margin-bottom: var(--spacing-sm);
+      line-height: 1.2;
+      color: var(--text-dark); /* Default heading color */
+    }
+
+    p {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    /* --- Global Header Styling (Consistent across pages) --- */
+    header {
+      position: sticky; /* Sticky header for navigation */
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98); /* Slightly transparent white */
+      backdrop-filter: blur(8px); /* Frosted glass effect */
+      -webkit-backdrop-filter: blur(8px); /* Safari support */
+      z-index: 1000;
+      padding: var(--spacing-sm) var(--spacing-md);
+      box-shadow: 0 3px 15px var(--shadow-subtle);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      white-space: nowrap; /* Prevent logo from wrapping */
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .nav-links a::after { /* Underline effect */
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after { /* Active link styling */
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    /* --- Main Content Layout --- */
+    main {
+      flex-grow: 1; /* Allow main content to expand */
+      padding-top: var(--spacing-xl); /* Offset for fixed header */
+      padding-bottom: var(--spacing-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl); /* Spacing between main sections */
+    }
+
+    .section-hero {
+      text-align: center;
+      padding: var(--spacing-xl) var(--spacing-md);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--bg-card); /* Light text on gradient background */
+      position: relative;
+      overflow: hidden; /* For background pattern */
+    }
+
+    .section-hero::before { /* Decorative abstract pattern (circles) */
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(255,255,255,0.12) 0%, transparent 50%);
+      background-size: 200px 200px, 150px 150px;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section-hero h1 {
+      font-size: 3.8rem;
+      margin-bottom: var(--spacing-sm);
+      color: var(--bg-card);
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-hero p {
+      font-size: 1.35rem;
+      max-width: 900px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .content-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+      display: grid;
+      grid-template-columns: 1fr; /* Default to single column */
+      gap: var(--spacing-xl);
+    }
+    
+    @media (min-width: 992px) {
+      .content-wrapper {
+        grid-template-columns: 1fr 0.8fr; /* Form takes more space than info */
+        gap: var(--spacing-lg);
+      }
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: var(--spacing-lg);
+      position: relative;
+    }
+
+    .section-heading::after { /* Underline with a subtle accent */
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      margin: var(--spacing-sm) auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- Contact Form Styling --- */
+    .contact-form-section {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius-md);
+      box-shadow: 0 8px 30px var(--shadow-subtle);
+      padding: var(--spacing-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-form-section .section-heading {
+      text-align: left; /* Align form heading left */
+      margin-left: 0;
+    }
+    .contact-form-section .section-heading::after {
+      margin-left: 0; /* Align underline left */
+    }
+
+    .contact-form {
+      display: grid;
+      gap: var(--spacing-md);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      margin-bottom: var(--spacing-xs);
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--border-focus); /* Custom focus ring */
+      background-color: var(--bg-card);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-submit-button {
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      background: var(--primary);
+      color: var(--bg-card);
+      border: none;
+      border-radius: var(--border-radius-lg);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      align-self: flex-start; /* Align button to start of column */
+    }
+
+    .form-submit-button:hover {
+      background: var(--accent);
+      color: var(--text-dark);
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    
+    .form-message {
+      margin-top: var(--spacing-sm);
+      padding: var(--spacing-sm);
+      border-radius: var(--border-radius-sm);
+      font-weight: 600;
+      text-align: center;
+      display: none; /* Hidden by default, would be shown by JS */
+    }
+
+    .form-message.success {
+      background-color: rgba(var(--success-color), 0.1);
+      color: var(--success-color);
+      border: 1px solid var(--success-color);
+    }
+
+    .form-message.error {
+      background-color: rgba(var(--error-color), 0.1);
+      color: var(--error-color);
+      border: 1px solid var(--error-color);
+    }
+
+    /* --- Other Contact Info & Socials --- */
+    .contact-info-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg); /* Push it down to align with form on larger screens */
+    }
+    @media (min-width: 992px) {
+      .contact-info-sidebar {
+        margin-top: 0; /* No top margin if grid aligns */
+      }
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius-md);
+      box-shadow: 0 5px 20px var(--shadow-subtle);
+      padding: var(--spacing-md);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px var(--shadow-elevated);
+    }
+
+    .info-card h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .info-card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: var(--spacing-sm);
+    }
+    .info-card a {
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .info-card a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .info-card .icon-wrapper {
+        display: inline-flex;
+        background-color: var(--secondary);
+        border-radius: 50%;
+        padding: 0.8rem;
+        margin-bottom: var(--spacing-sm);
+        transition: background-color var(--transition-fast);
+    }
+    .info-card:hover .icon-wrapper {
+        background-color: var(--primary);
+    }
+    .info-card .icon-wrapper svg {
+        width: 28px;
+        height: 28px;
+        color: var(--text-dark); /* Default color for SVG path */
+        transition: color var(--transition-fast);
+    }
+    .info-card:hover .icon-wrapper svg {
+        color: var(--bg-card);
+    }
+
+
+    /* --- Social Media Links --- */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      box-shadow: 0 3px 10px var(--shadow-subtle);
+      transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .social-link:hover {
+      background-color: var(--primary);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 15px var(--shadow-elevated);
+    }
+
+    .social-link svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--text-dark); /* Default icon color */
+      transition: fill var(--transition-fast);
+    }
+
+    .social-link:hover svg {
+      fill: var(--bg-card); /* Icon color on hover */
+    }
+
+    /* --- Location Map Section --- */
+    .map-section {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius-md);
+      box-shadow: 0 8px 30px var(--shadow-subtle);
+      padding: var(--spacing-lg);
+      border: 1px solid var(--border-light);
+      grid-column: 1 / -1; /* Span across all columns in grid */
+    }
+
+    .map-section .section-heading {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .map-section .section-heading::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .map-container {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--border-radius-sm);
+      margin-top: var(--spacing-md);
+      box-shadow: 0 4px 15px var(--shadow-subtle);
+    }
+
+    .map-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* --- Global Footer Styling (Consistent across pages) --- */
+    footer {
+      background: var(--bg-card);
+      color: var(--text-light);
+      padding: var(--spacing-md);
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-light);
+      margin-top: auto; /* Push footer to the bottom */
+    }
+
+    footer .footer-links {
+      margin-top: var(--spacing-sm);
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap; /* Allow links to wrap on small screens */
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 992px) {
+      .section-hero h1 {
+        font-size: 3rem;
+      }
+      .section-hero p {
+        font-size: 1.2rem;
+      }
+      .contact-form-section, .map-section {
+        padding: var(--spacing-md);
+      }
+      .info-card h3 {
+        font-size: 1.6rem;
+      }
+      .info-card p {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: var(--spacing-sm);
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      main {
+        padding-top: calc(var(--spacing-lg) + 50px);
+        gap: var(--spacing-lg);
+      }
+      .section-hero h1 {
+        font-size: 2.2rem;
+      }
+      .section-hero p {
+        font-size: 1rem;
+      }
+      .section-heading {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-md);
+      }
+      .contact-form-section .section-heading,
+      .contact-form-section .section-heading::after {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .form-submit-button {
+        align-self: center; /* Center button on smaller screens */
+      }
+      .contact-info-sidebar {
+        gap: var(--spacing-sm);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+      header {
+        padding: 0.8rem 1rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+      .logo {
+        margin-bottom: var(--spacing-xs);
+      }
+      .section-hero {
+        padding: var(--spacing-md);
+      }
+      .section-hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-hero p {
+        font-size: 0.9rem;
+      }
+      .content-wrapper {
+        padding: 0 var(--spacing-sm);
+        gap: var(--spacing-md);
+      }
+      .contact-form-section, .map-section {
+        padding: var(--spacing-sm);
+      }
+      .form-group input, .form-group textarea {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      .form-submit-button {
+        padding: 0.7rem 2rem;
+        font-size: 0.9rem;
+      }
+      .info-card h3 {
+        font-size: 1.4rem;
+      }
+      .social-link {
+        width: 45px;
+        height: 45px;
+      }
+      .social-link svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">MyBlog</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="categories.html">Categories</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-hero">
+      <h1>Let's Connect & Collaborate</h1>
+      <p>I'd love to hear from you! Whether you have a question, a project idea, or just want to say hello, feel free to reach out.</p>
+    </section>
+
+    <div class="content-wrapper">
+      <section class="contact-form-section">
+        <h2 class="section-heading">Send a Message</h2>
+        <form class="contact-form" action="mailto:your_email@example.com" method="post" enctype="text/plain">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Inquiry about collaboration" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit-button">Send Message</button>
+          <!-- These messages would typically be handled by backend or client-side JS validation -->
+          <p class="form-message success" style="display: none;">Thank you for your message! I'll get back to you soon.</p>
+          <p class="form-message error" style="display: none;">Oops! Something went wrong. Please try again later.</p>
+        </form>
+      </section>
+
+      <section class="contact-info-sidebar">
+        <div class="info-card">
+          <div class="icon-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+          </div>
+          <h3>Email Me</h3>
+          <p>For inquiries, collaborations, or general questions.</p>
+          <a href="mailto:your_email@example.com">your_email@example.com</a>
+        </div>
+
+        <div class="info-card">
+          <div class="icon-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1h-4c-3.87 0-7.42-1.28-10.27-3.44-2.77-2.77-4.44-6.3-4.44-10.27V4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.12.35.03.75-.25 1.02l-2.2 2.2zM15 9h2V5h-2v4zm-4 0h2V5h-2v4zM7 9h2V5H7v4z"/></svg>
+          </div>
+          <h3>Call Me</h3>
+          <p>Available for professional consultations during business hours.</p>
+          <a href="tel:+1234567890">+1 (234) 567-890</a>
+        </div>
+        
+        <div class="info-card">
+          <h3>Follow Me</h3>
+          <p>Stay updated with my latest thoughts and creative work.</p>
+          <div class="social-links">
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="https://twitter.com/yourhandle" target="_blank" aria-label="Twitter" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.791-1.574 2.16-2.723-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.072 1.623-4.662 2.593-7.49 2.593h-.437c2.99 1.834 6.51 2.932 10.35 2.932 12.426 0 19.196-10.323 19.196-19.364 0-.493-.01-.983-.03-1.475.832-.6 1.56-1.344 2.13-2.193z"/></svg>
+            </a>
+            <a href="https://instagram.com/yourhandle" target="_blank" aria-label="Instagram" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.204-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.069-4.85.069-3.204 0-3.584-.012-4.849-.069-3.252-.149-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.849 0-3.204.012-3.584.069-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.073 4.354-.2 6.78-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.073-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z"/></svg>
+            </a>
+            <a href="https://github.com/yourprofile" target="_blank" aria-label="GitHub" class="social-link">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.835 2.809 1.305 3.493.998.108-.776.417-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.094 24 17.592 24 12 24 5.373 18.627 0 12 0z"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div> <!-- /content-wrapper -->
+
+    <section class="map-section">
+      <h2 class="section-heading">Find My Location</h2>
+      <p style="text-align: center; max-width: 700px; margin: 0 auto var(--spacing-md);">I'm based in [Your City, Country]. Feel free to drop by for a coffee if you're in the area! (Appointment recommended).</p>
+      <div class="map-container">
+        <!-- Placeholder for embedded Google Map (replace with your actual location) -->
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.280145892523!2d144.96253481531776!3d-37.81729697975191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642bdf2a4f4d9%3A0x6d1b7b7e6b7d1e8c!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1678886400000!5m2!1sen!2sau" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Location Map of MyBlog's Office"
+        ></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 MyBlog. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Basic active state for main navigation (if not already handled by a global script)
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === 'contact.html') {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Simple client-side form validation (for demonstration)
+      const contactForm = document.querySelector('.contact-form');
+      if (contactForm) {
+        contactForm.addEventListener('submit', function(event) {
+          // Prevent default mailto: action for now to show message
+          // In a real scenario, you'd send via AJAX and then show message
+          event.preventDefault(); 
+          
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const subject = document.getElementById('subject').value;
+          const message = document.getElementById('message').value;
+          const formMessageSuccess = document.querySelector('.form-message.success');
+          const formMessageError = document.querySelector('.form-message.error');
+
+          // Reset messages
+          formMessageSuccess.style.display = 'none';
+          formMessageError.style.display = 'none';
+
+          if (!name || !email || !subject || !message) {
+            formMessageError.textContent = 'Please fill in all fields.';
+            formMessageError.style.display = 'block';
+            return;
+          }
+
+          // Basic email validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            formMessageError.textContent = 'Please enter a valid email address.';
+            formMessageError.style.display = 'block';
+            return;
+          }
+
+          // If validation passes, simulate sending (in a real app, this is where AJAX would go)
+          formMessageSuccess.textContent = 'Message sent successfully! I will be in touch soon.';
+          formMessageSuccess.style.display = 'block';
+          
+          // Optionally, clear the form after successful submission
+          contactForm.reset();
+
+          // In a real application, if mailto: is still desired after validation,
+          // you'd construct the mailto link here and open it
+          // window.location.href = `mailto:your_email@example.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

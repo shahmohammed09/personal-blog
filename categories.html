@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories - MyBlog: A Creative Journey</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext x='0' y='14'%3E📚%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* Google Fonts Import - Playfair Display for headings, Inter for body text */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+    /* --- CSS Variables (Design Tokens) --- */
+    :root {
+      --primary: #FFB6C1; /* Soft Pink - Used for accents, links, titles */
+      --secondary: #C9F1FF; /* Light Sky Blue - Used for section backgrounds, highlights */
+      --accent: #BEE7C5; /* Gentle Mint Green - Used for buttons, interactive elements */
+      --bg-light: #FFF7E8; /* Off-White/Cream - Main background color */
+      --bg-card: #FFFFFF; /* Pure White - Card backgrounds */
+      --text-dark: #2D2D2D; /* Dark Grey - Main body text */
+      --text-light: #555555; /* Medium Grey - Secondary text */
+      --border-light: #EEEEEE; /* Light Grey - Borders, separators */
+      --shadow-subtle: rgba(0, 0, 0, 0.05); /* Soft shadow for depth */
+      --shadow-elevated: rgba(0, 0, 0, 0.12); /* Stronger shadow for hover */
+      
+      --font-display: 'Playfair Display', serif; /* For main headings */
+      --font-body: 'Inter', sans-serif; /* For body text and general UI */
+      
+      --spacing-xs: 0.5rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 2rem;
+      --spacing-lg: 4rem;
+      --spacing-xl: 6rem;
+
+      --border-radius-sm: 8px;
+      --border-radius-md: 15px;
+      --border-radius-lg: 30px;
+
+      --transition-fast: 0.2s ease-out;
+      --transition-normal: 0.3s ease-in-out;
+      --transition-slow: 0.5s ease;
+
+      /* Custom category colors for tags and accents */
+      --cat-design: #FFD8BF; /* Peach */
+      --cat-writing: #C9F1FF; /* Light Blue */
+      --cat-tech: #BEE7C5; /* Mint */
+      --cat-lifestyle: #FFB6C1; /* Soft Pink */
+      --cat-photo: #FCE8C4; /* Light Gold */
+      --cat-growth: #D1BFFF; /* Lavender */
+    }
+
+    /* --- Base & Reset Styles --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+      min-height: 100vh; /* Ensure body takes full viewport height */
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary);
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    a:hover, a:focus {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      margin-bottom: var(--spacing-sm);
+      line-height: 1.2;
+      color: var(--text-dark); /* Default heading color */
+    }
+
+    p {
+      margin-bottom: var(--spacing-sm);
+    }
+
+    /* --- Global Header Styling (Consistent across pages) --- */
+    header {
+      position: sticky; /* Sticky header for navigation */
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.98); /* Slightly transparent white */
+      backdrop-filter: blur(8px); /* Frosted glass effect */
+      -webkit-backdrop-filter: blur(8px); /* Safari support */
+      z-index: 1000;
+      padding: var(--spacing-sm) var(--spacing-md);
+      box-shadow: 0 3px 15px var(--shadow-subtle);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+      white-space: nowrap; /* Prevent logo from wrapping */
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      font-weight: 600;
+      padding: 0.5rem 0;
+      position: relative;
+    }
+
+    .nav-links a::after { /* Underline effect */
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after { /* Active link styling */
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    /* --- Main Content Layout --- */
+    main {
+      flex-grow: 1; /* Allow main content to expand */
+      padding-top: var(--spacing-xl); /* Offset for fixed header */
+      padding-bottom: var(--spacing-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-lg); /* Spacing between main sections */
+    }
+
+    .section-hero {
+      text-align: center;
+      padding: var(--spacing-lg) var(--spacing-md);
+      background: linear-gradient(145deg, var(--accent) 0%, var(--secondary) 100%);
+      color: var(--bg-card); /* Light text on gradient background */
+      position: relative;
+      overflow: hidden; /* For background pattern */
+      margin-bottom: var(--spacing-md);
+    }
+
+    .section-hero::before { /* Decorative dot pattern */
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(var(--bg-card) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .section-hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: var(--spacing-sm);
+      color: var(--bg-card);
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-hero p {
+      font-size: 1.25rem;
+      max-width: 800px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.9);
+      position: relative;
+      z-index: 2;
+    }
+
+    .content-wrapper {
+      max-width: 1100px; /* Slightly wider for category cards */
+      margin: 0 auto;
+      padding: 0 var(--spacing-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl); /* Larger gap between main category sections */
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: var(--spacing-lg);
+      position: relative;
+    }
+
+    .section-heading::after { /* Underline with a subtle accent */
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      margin: var(--spacing-sm) auto 0;
+      border-radius: 2px;
+    }
+
+    /* --- Category Navigation (Filter Tabs) --- */
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-lg);
+      padding: var(--spacing-sm) 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .category-nav a {
+      display: inline-block;
+      padding: 0.6rem 1.5rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--border-radius-lg);
+      color: var(--text-light);
+      font-weight: 600;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      box-shadow: 0 2px 8px var(--shadow-subtle);
+    }
+
+    .category-nav a:hover {
+      background-color: var(--secondary);
+      color: var(--text-dark);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow-elevated);
+    }
+
+    .category-nav a.active-cat {
+      background-color: var(--primary);
+      color: var(--bg-card);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3);
+    }
+
+    /* --- Category Section Separator (Wave) --- */
+    .section-separator {
+      width: 100%;
+      height: 80px; /* Height of the wave */
+      background-repeat: no-repeat;
+      background-size: 100% 100%; /* Cover the full width and height */
+      background-position: center bottom;
+      margin: var(--spacing-xl) 0;
+      opacity: 0.6;
+    }
+
+    /* SVG wave for separator */
+    .wave-top {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' style='fill: %23C9F1FF;'%3E%3C/path%3E%3C/svg%3E");
+    }
+    .wave-bottom {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M1200,0V120H0V0Z' class='shape-fill' fill='%23C9F1FF'/%3E%3Cpath d='M0,0V46.29c47.1-13.7,143.08-19.5,236.8-11.2,77.34,6.67,160.85,32.3,251.27,67.65C590.28,118.82,685.83,142.17,787.89,141.49,890.38,140.81,993.92,104,1100,50.93V0Z' opacity='.25' class='shape-fill' fill='%23C9F1FF'/%3E%3Cpath d='M0,0V15.81C137.69,57.88,127.39,124.41,127.39,153.94c0,56.7,35.17,111.45,143.19,130.34C374.86,303,454,233.24,561.49,207.24c58.46-13.4,117.93-13.4,185.11,3.42C804,242.47,882,240,960.89,195c69.17-40.42,159-40.42,240.29-21.78l0,0V0Z' class='shape-fill' fill='%23C9F1FF'/%3E%3C/svg%3E");
+    }
+
+    /* --- Category Card Grid --- */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+
+    .category-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius-md);
+      box-shadow: 0 6px 20px var(--shadow-subtle);
+      overflow: hidden;
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+      position: relative;
+      border: 1px solid var(--border-light);
+    }
+
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px var(--shadow-elevated);
+    }
+
+    .category-card-image {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      background-color: var(--secondary); /* Placeholder if image fails */
+    }
+
+    .category-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+      display: block;
+    }
+
+    .category-card:hover .category-card-image img {
+      transform: scale(1.05);
+    }
+
+    .category-card-content {
+      padding: var(--spacing-md);
+    }
+
+    .category-card-content h3 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .category-card-content p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: var(--spacing-md);
+    }
+
+    .category-card-tag {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius-lg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      background-color: var(--cat-design); /* Default, overridden by specific classes */
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    /* Specific tag colors */
+    .tag-design { background-color: var(--cat-design); }
+    .tag-writing { background-color: var(--cat-writing); }
+    .tag-tech { background-color: var(--cat-tech); }
+    .tag-lifestyle { background-color: var(--cat-lifestyle); }
+    .tag-photography { background-color: var(--cat-photo); }
+    .tag-growth { background-color: var(--cat-growth); }
+
+    .category-card-link {
+      display: inline-block;
+      margin-top: var(--spacing-sm);
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      position: relative;
+      padding-right: 20px;
+    }
+
+    .category-card-link::after {
+      content: '→';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform var(--transition-fast);
+    }
+
+    .category-card-link:hover::after {
+      transform: translateY(-50%) translateX(3px);
+    }
+
+    /* --- Call to Action Section --- */
+    .cta-section {
+      text-align: center;
+      padding: var(--spacing-xl) var(--spacing-md);
+      background-color: var(--secondary);
+      border-radius: var(--border-radius-md);
+      margin: var(--spacing-lg) var(--spacing-md);
+      box-shadow: 0 8px 30px var(--shadow-subtle);
+    }
+
+    .cta-section h2 {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .cta-section p {
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto var(--spacing-lg) auto;
+      color: var(--text-dark);
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: var(--spacing-sm) var(--spacing-md);
+      background: var(--primary);
+      color: var(--bg-card);
+      border-radius: var(--border-radius-lg);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .cta-button:hover {
+      background: var(--accent);
+      color: var(--text-dark);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+
+    /* --- Global Footer Styling (Consistent across pages) --- */
+    footer {
+      background: var(--bg-card);
+      color: var(--text-light);
+      padding: var(--spacing-md);
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-light);
+      margin-top: auto; /* Push footer to the bottom */
+    }
+
+    footer .footer-links {
+      margin-top: var(--spacing-sm);
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap; /* Allow links to wrap on small screens */
+    }
+
+    footer a {
+      color: var(--primary);
+      font-weight: 500;
+      transition: color var(--transition-fast);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* --- Responsive Adjustments --- */
+    @media (max-width: 992px) {
+      .section-hero h1 {
+        font-size: 3rem;
+      }
+      .section-hero p {
+        font-size: 1.15rem;
+      }
+      .content-wrapper {
+        gap: var(--spacing-lg);
+      }
+      .category-nav {
+        margin-bottom: var(--spacing-md);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: var(--spacing-sm);
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      main {
+        padding-top: calc(var(--spacing-lg) + 50px);
+        gap: var(--spacing-lg);
+      }
+      .section-hero h1 {
+        font-size: 2.2rem;
+      }
+      .section-hero p {
+        font-size: 1rem;
+      }
+      .section-heading {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-md);
+      }
+      .category-nav {
+        justify-content: flex-start; /* Align left on smaller screens */
+        overflow-x: auto; /* Enable horizontal scrolling for many tabs */
+        white-space: nowrap;
+        padding-bottom: var(--spacing-xs); /* Space for scrollbar */
+      }
+      .category-nav a {
+        flex-shrink: 0; /* Prevent tabs from shrinking */
+        margin-bottom: var(--spacing-xs); /* For wrapped tabs */
+      }
+      .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Allow slight shrinking */
+      }
+      .cta-section h2 {
+        font-size: 2rem;
+      }
+      .cta-section p {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+      header {
+        padding: 0.8rem 1rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+      }
+      .logo {
+        margin-bottom: var(--spacing-xs);
+      }
+      .section-hero {
+        padding: var(--spacing-md);
+      }
+      .section-hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-hero p {
+        font-size: 0.9rem;
+      }
+      .content-wrapper {
+        padding: 0 var(--spacing-sm);
+      }
+      .category-grid {
+        grid-template-columns: 1fr; /* Stack cards vertically */
+        max-width: 350px; /* Constrain width for better readability */
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .category-card-content h3 {
+        font-size: 1.4rem;
+      }
+      .category-card-content p {
+        font-size: 0.9rem;
+      }
+      .cta-section {
+        margin: var(--spacing-lg) var(--spacing-sm);
+        padding: var(--spacing-lg) var(--spacing-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">MyBlog</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="categories.html" class="active">Categories</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-hero">
+      <h1>Explore Our Diverse Categories</h1>
+      <p>Dive into a world of knowledge, inspiration, and creativity. From digital design to personal growth, discover content tailored to your interests.</p>
+    </section>
+
+    <div class="content-wrapper">
+      <nav class="category-nav">
+        <a href="#design-aesthetics" class="active-cat">Design & Aesthetics</a>
+        <a href="#digital-storytelling">Digital Storytelling</a>
+        <a href="#web-tech">Web & Tech Trends</a>
+        <a href="#creative-lifestyle">Creative Lifestyle</a>
+        <a href="#photography-visuals">Photography & Visuals</a>
+        <a href="#personal-growth">Personal Growth</a>
+      </nav>
+
+      <section id="design-aesthetics">
+        <h2 class="section-heading">Design & Aesthetics</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1550005804-b19b03657b9c?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Abstract design pattern">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-design">UI/UX</span>
+              <h3>Mastering User Interface Design</h3>
+              <p>Explore principles of intuitive and engaging user interface design. Learn about wireframing, prototyping, and user testing methodologies.</p>
+              <a href="blog.html?category=ui-ux" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1596495578028-ac7c24443916?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Color palette swatches">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-design">Color Theory</span>
+              <h3>The Psychology of Color in Branding</h3>
+              <p>Uncover how colors influence perception and emotion in branding. Choose the right palette for impact and resonance.</p>
+              <a href="blog.html?category=color-theory" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1549490159-2531cd808acb?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Minimalist room interior">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-design">Minimalism</span>
+              <h3>Embracing Minimalism in Design</h3>
+              <p>Discover the power of 'less is more' in web, graphic, and interior design. Simplify for clarity and elegance.</p>
+              <a href="blog.html?category=minimalism" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1524758631624-cd28e5472854?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Typography examples on a board">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-design">Typography</span>
+              <h3>Typography Essentials for Creatives</h3>
+              <p>A comprehensive guide to choosing, pairing, and using fonts effectively to enhance readability and visual appeal.</p>
+              <a href="blog.html?category=typography" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator wave-top" style="background-color: var(--bg-light);"></div>
+
+      <section id="digital-storytelling">
+        <h2 class="section-heading">Digital Storytelling</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1506551109886-d3898f529871?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Open notebook and pen">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-writing">Content Writing</span>
+              <h3>Crafting Engaging Blog Posts</h3>
+              <p>Learn the secrets to writing compelling blog content that captivates your audience and keeps them coming back for more.</p>
+              <a href="blog.html?category=blog-writing" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1510936173079-ae83416a2d98?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person typing on a keyboard">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-writing">SEO</span>
+              <h3>SEO Strategies for Bloggers</h3>
+              <p>Boost your blog's visibility with essential search engine optimization techniques and best practices for organic traffic.</p>
+              <a href="blog.html?category=seo-blog" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1456428746267-a172a6b24016?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Abstract representation of data flow">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-writing">Narrative</span>
+              <h3>The Art of Digital Narrative</h3>
+              <p>Discover how to weave compelling stories across digital platforms, captivating your audience with immersive experiences.</p>
+              <a href="blog.html?category=digital-narrative" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator wave-bottom" style="background-color: var(--bg-light);"></div>
+
+      <section id="web-tech">
+        <h2 class="section-heading">Web & Tech Trends</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Laptop showing code">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-tech">Web Dev</span>
+              <h3>Frontend Frameworks Explained</h3>
+              <p>A beginner-friendly guide to modern frontend frameworks like React, Vue, and Angular, and when to use each.</p>
+              <a href="blog.html?category=frontend-frameworks" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1587440400030-ed1b824a7322?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person using a VR headset">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-tech">Emerging Tech</span>
+              <h3>Exploring the Metaverse and AI</h3>
+              <p>Dive into the future with discussions on artificial intelligence, virtual reality, and the evolving digital landscape.</p>
+              <a href="blog.html?category=emerging-tech" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1542831371-3221e1a65971?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Abstract data visualization">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-tech">Data Science</span>
+              <h3>Understanding Data Visualization</h3>
+              <p>Learn how to effectively represent complex data sets visually to convey insights and tell compelling stories.</p>
+              <a href="blog.html?category=data-viz" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator wave-top" style="background-color: var(--bg-light);"></div>
+
+      <section id="creative-lifestyle">
+        <h2 class="section-heading">Creative Lifestyle</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1517430816045-df4b7de1101d?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person journaling in a cafe">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-lifestyle">Habits</span>
+              <h3>Building a Creative Routine</h3>
+              <p>Tips and strategies for establishing daily habits that foster creativity and boost productivity in your life.</p>
+              <a href="blog.html?category=creative-habits" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1507525428034-b723cf961cfe?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Beach with soft light">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-lifestyle">Mindfulness</span>
+              <h3>Mindfulness for the Modern Creative</h3>
+              <p>Practices to reduce stress and enhance focus, helping you tap into your creative flow in a busy world.</p>
+              <a href="blog.html?category=creative-mindfulness" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator wave-bottom" style="background-color: var(--bg-light);"></div>
+
+      <section id="photography-visuals">
+        <h2 class="section-heading">Photography & Visuals</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1471341991217-09d2011b4025?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Landscape photography">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-photography">Technique</span>
+              <h3>Beginner's Guide to Digital Photography</h3>
+              <p>Master your camera settings, composition rules, and lighting techniques to capture stunning images.</p>
+              <a href="blog.html?category=digital-photography" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1510467554477-742a17b4c6e2?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Photo editing on a monitor">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-photography">Post-processing</span>
+              <h3>Essential Photo Editing Workflows</h3>
+              <p>Enhance your photos with professional editing tips and tricks using popular software like Lightroom and Photoshop.</p>
+              <a href="blog.html?category=photo-editing" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-separator wave-top" style="background-color: var(--bg-light);"></div>
+
+      <section id="personal-growth">
+        <h2 class="section-heading">Personal Growth</h2>
+        <div class="category-grid">
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1543286347-ee65389600e7?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Open book with glasses">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-growth">Learning</span>
+              <h3>Strategies for Lifelong Learning</h3>
+              <p>Discover effective methods to continuously acquire new skills and knowledge, fostering a growth mindset.</p>
+              <a href="blog.html?category=lifelong-learning" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1533451557007-a365bb546059?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Person looking at a mountain vista">
+            </div>
+            <div class="category-card-content">
+              <span class="category-card-tag tag-growth">Well-being</span>
+              <h3>Cultivating Mental Resilience</h3>
+              <p>Practical advice and insights on building mental strength and emotional well-being in challenging times.</p>
+              <a href="blog.html?category=mental-resilience" class="category-card-link">Read Articles</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta-section">
+      <h2>Can't Find What You're Looking For?</h2>
+      <p>My blog is constantly growing! If there's a topic you'd love to see covered, or if you have questions, let me know.</p>
+      <a href="contact.html" class="cta-button">Suggest a Topic</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2023 MyBlog. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    // JavaScript to handle active class for category navigation
+    document.addEventListener('DOMContentLoaded', () => {
+      const categoryLinks = document.querySelectorAll('.category-nav a');
+      const observerOptions = {
+        root: null, // viewport
+        rootMargin: '-50% 0px -49% 0px', // When section is roughly in the middle of viewport
+        threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // Remove active class from all links
+            categoryLinks.forEach(link => link.classList.remove('active-cat'));
+            // Add active class to the link corresponding to the intersecting section
+            const targetId = entry.target.id;
+            const activeLink = document.querySelector(`.category-nav a[href="#${targetId}"]`);
+            if (activeLink) {
+              activeLink.classList.add('active-cat');
+            }
+          }
+        });
+      }, observerOptions);
+
+      // Observe each category section
+      document.querySelectorAll('section[id]').forEach(section => {
+        // Exclude the hero section, only observe main content categories
+        if (!section.classList.contains('section-hero')) {
+          observer.observe(section);
+        }
+      });
+
+      // Handle click for category navigation (smooth scroll and active state)
+      categoryLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: 'smooth'
+            });
+
+            // Update active class immediately on click
+            categoryLinks.forEach(l => l.classList.remove('active-cat'));
+            this.classList.add('active-cat');
+
+            // Optionally, update URL hash without jump
+            history.pushState(null, '', targetId);
+          }
+        });
+      });
+
+      // Set initial active state based on URL hash if present
+      if (window.location.hash) {
+        const initialTargetId = window.location.hash;
+        const initialActiveLink = document.querySelector(`.category-nav a[href="${initialTargetId}"]`);
+        if (initialActiveLink) {
+          categoryLinks.forEach(l => l.classList.remove('active-cat'));
+          initialActiveLink.classList.add('active-cat');
+          // Scroll to the element if the page was loaded with a hash
+          document.querySelector(initialTargetId).scrollIntoView();
+        }
+      }
+    });
+  </script>
+</body>
+</html>

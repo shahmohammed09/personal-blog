@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBlog - A Creative Journey</title>
+  <style>
+    :root {
+      --primary: #FFB6C1;
+      --secondary: #C9F1FF;
+      --accent: #BEE7C5;
+      --bg: #FFF7E8;
+      --text: #2D2D2D;
+      --shadow: rgba(255, 255, 255, 0.1);
+      --font-primary: 'Playfair Display', serif;
+      --font-secondary: 'Inter', sans-serif;
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-secondary);
+      color: var(--text);
+      background-color: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 10px var(--shadow);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-primary);
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      transition: color var(--transition-speed);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-family: var(--font-primary);
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+    }
+
+    .hero button {
+      margin-top: 2rem;
+      padding: 0.8rem 2rem;
+      background: var(--accent);
+      color: var(--text);
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background var(--transition-speed);
+    }
+
+    .hero button:hover {
+      background: #a3d4a3;
+    }
+
+    /* Ribbon SVG */
+    .ribbon {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%);
+      z-index: 0;
+    }
+
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      font-family: var(--font-primary);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform var(--transition-speed);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-family: var(--font-primary);
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .footer {
+      background: var(--secondary);
+      color: var(--text);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.9rem;
+      border-top: 1px solid #eee;
+    }
+
+    .footer a {
+      color: var(--primary);
+      margin: 0 0.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">MyBlog</div>
+      <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="categories.html">Categories</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="ribbon"></div>
+    <h1>Welcome to MyCreativeSpace</h1>
+    <p>Your journey through art, ideas, and inspiration starts here. Explore the world of creativity with me.</p>
+    <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Start Exploring</button>
+  </section>
+
+  <section class="section" id="about">
+    <h2>About Me</h2>
+    <div class="overview-grid">
+      <div class="card">
+        <h3>Who I Am</h3>
+        <p>I'm a passionate designer and writer who loves turning ideas into beautiful digital experiences. With a background in graphic design and a love for storytelling, I create content that connects with people.</p>
+        <a href="about.html">Read More →</a>
+      </div>
+      <div class="card">
+        <h3>My Story</h3>
+        <p>From a young age, I've been fascinated by the intersection of art and technology. This blog is where I share my thoughts, projects, and the creative process behind them.</p>
+        <a href="about.html">Read More →</a>
+      </div>
+      <div class="card">
+        <h3>What I Do</h3>
+        <p>I specialize in web design, content creation, and digital marketing. Whether it's a blog post, a website, or a social media campaign, I bring creativity and strategy to every project.</p>
+        <a href="about.html">Read More →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <h2>Categories</h2>
+    <div class="overview-grid">
+      <div class="card">
+        <h3>Design</h3>
+        <p>Explore the world of visual design, typography, and UI/UX principles. Learn how to create beautiful digital experiences.</p>
+        <a href="categories.html#design">View All →</a>
+      </div>
+      <div class="card">
+        <h3>Writing</h3>
+        <p>Discover tips for effective writing, content strategy, and storytelling. Whether you're a beginner or an expert, there's something here for you.</p>
+        <a href="categories.html#writing">View All →</a>
+      </div>
+      <div class="card">
+        <h3>Technology</h3>
+        <p>Stay updated with the latest trends in web development, tools, and tech innovations. I break down complex concepts into simple, actionable steps.</p>
+        <a href="categories.html#technology">View All →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="blog">
+    <h2>Featured Posts</h2>
+    <div class="overview-grid">
+      <div class="card">
+        <h3>How to Design a Minimalist Website</h3>
+        <p>Learn the principles of minimalism in web design, including typography, spacing, and color theory. Create a clean, modern website that stands out.</p>
+        <a href="blog.html#post1">Read More →</a>
+      </div>
+      <div class="card">
+        <h3>The Art of Storytelling in Content Writing</h3>
+        <p>Discover how to craft compelling stories that engage your audience. From structure to tone, this guide will help you become a better writer.</p>
+        <a href="blog.html#post2">Read More →</a>
+      </div>
+      <div class="card">
+        <h3>Top 10 Tools Every Designer Should Know</h3>
+        <p>Explore the latest design tools that can streamline your workflow and boost your productivity. From Figma to Canva, these tools are a must-have.</p>
+        <a href="blog.html#post3">Read More →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2>Contact Me</h2>
+    <div class="overview-grid">
+      <div class="card">
+        <h3>Send a Message</h3>
+        <p>Have a question, collaboration idea, or just want to say hello? I'd love to hear from you. Fill out the form below or reach out via email.</p>
+        <a href="contact.html">Get in Touch →</a>
+      </div>
+      <div class="card">
+        <h3>Follow Me</h3>
+        <p>Stay updated with my latest posts, projects, and insights. Connect with me on social media platforms like Instagram, Twitter, and LinkedIn.</p>
+        <a href="contact.html">Follow Me →</a>
+      </div>
+      <div class="card">
+        <h3>Newsletter</h3>
+        <p>Subscribe to my newsletter for exclusive content, updates, and tips delivered straight to your inbox. No spam, just value.</p>
+        <a href="contact.html">Subscribe →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2023 MyBlog. All rights reserved.</p>
+    <p>
+      <a href="#">Privacy Policy</a> |
+      <a href="#">Terms of Service</a> |
+      <a href="#">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>
